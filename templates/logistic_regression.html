@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+ {% block content %}
+     <div class="ml-section">
+         <h2>Dataframe</h2>
+         {{ df | safe }}
+         <button class="ml-button" onclick="toggleDescription()">Show Description</button>
+         <div id="description" style="display: none;">
+             <h2>Description</h2>
+             {{ info | safe }}
+         </div>
+     </div>
+     <div class="ml-section">
+         <h2>Logistic Regression Model</h2>
+         <div id="logistic-regression-plot">
+             <img src="data:image/png;base64,{{ plot_data }}" alt="Logistic Regression Plot" class="ml-plot">
+         </div>
+         <form action="/train_logistic_regression" method="post">
+             <br>
+             <div>
+                 <input type="submit" value="Train Logistic Regression" class="ml-button">
+             </div>
+             <p>Model Score: {{ model_score }}</p>
+             <p>Intercept: {{ intercept }}</p>
+             <p>Coefficients: {{ coefficients }}</p>
+         </form>
+     </div>
+ 
+     <script>
+         function toggleDescription() {
+             var descriptionDiv = document.getElementById("description");
+             if (descriptionDiv.style.display === "none") {
+                 descriptionDiv.style.display = "block";
+             } else {
+                 descriptionDiv.style.display = "none";
+             }
+         }
+     </script>
+ {% endblock %}
+ 

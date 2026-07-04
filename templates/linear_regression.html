@@ -1,0 +1,61 @@
+
+{% extends "layout.html" %}
+
+{% block content %}
+    <div class="ml-section">
+        <h2>Dataframe</h2>
+        {{ df | safe }}
+        <button class="ml-button" onclick="toggleDescription()">Show Description</button>
+        <div id="description" style="display: none;">
+            <h2>Description</h2>
+            {{ info | safe }}
+        </div>
+    </div>
+    <div class="ml-section">
+        <h2>Linear Regression Model</h2>
+        <form action="/train_linear_regression" method="GET">
+            <label for="x_value">Select area value:</label>
+            <select name="x_value" id="x_value">
+                {% for value in x_values %}
+                    <option value="{{ value }}">{{ value }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="y_value">Select price value:</label>
+            <select name="y_value" id="y_value">
+                {% for value in y_values %}
+                    <option value="{{ value }}">{{ value }}</option>
+                {% endfor %}
+            </select>
+            <br>
+            <div>
+                <input type="submit" value="Сlick on me:" class="ml-button-p">
+            </div>
+            <div>
+                <input type="submit" value="Train Linear Regression" class="ml-buttons">
+            </div>
+        </form>
+        </div>
+
+        <div class="ml-section">
+        <h3>Evaluation and Visualization</h3>
+        <div id="linear-regression-plot">
+            <img src="data:image/png;base64,{{ plot_data }}" alt="House Bishkek" class="ml-plot">
+        </div>
+
+        <p>Model Score: {{ model_score }}</p>
+        <p>Intercept: {{ intercept }}</p>
+        <p>Coefficients: {{ coefficients }}</p>
+        </div>
+    </div>
+        <script>
+            function toggleDescription() {
+                var descriptionDiv = document.getElementById("description");
+                if (descriptionDiv.style.display === "none") {
+                    descriptionDiv.style.display = "block";
+                } else {
+                    descriptionDiv.style.display = "none";
+                }
+            }
+        </script>
+{% endblock %}

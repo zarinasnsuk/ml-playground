@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }}</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="ml-playground">
+    <div class="layout">
+        <div class="model-buttons">
+            <a href="{{ url_for('index') }}" class="model-button">Home</a>
+            <a href="{{ url_for('linear_regression') }}" class="model-button">Linear Regression</a>
+            <a href="{{ url_for('logistic_regression') }}" class="model-button">Logistic Regression</a>
+            <a href="{{ url_for('random_forest') }}" class="model-button">Random Forest</a>
+        </div>
+        <div class="content">
+            <h1 class="ml-title">Machine Learning Playground</h1>
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</body>
+</html>
